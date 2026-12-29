@@ -2,33 +2,33 @@ class Solution {
 public:
 
     string encode(vector<string>& strs) {
-        string res;
-
-        for (string& s : strs) {
-            res += to_string(s.size()) + "#" + s;
+        string s = "";
+        for(int i = 0; i<strs.size(); i++){
+            s += to_string(strs[i].length());
+            s += '#';
+            s += strs[i]; 
         }
-
-        return res;
+        return s;
     }
 
     vector<string> decode(string s) {
-        vector<string> res;
+        vector<string> ans;
         int i = 0;
 
-        while (i < s.size()) {
-            int j = i;
+        while(i < s.length()){
+            int len = 0;
 
-            while (s[j] != '#')
-                j++;
+            while(s[i] != '#'){
+                len = len*10 + (s[i] - '0');
+                i++;
+            }
+            i++;
 
-            int len = stoi(s.substr(i, j - i));
+            string str = s.substr(i, len);
+            ans.push_back(str);
 
-            string word = s.substr(j + 1, len);
-            res.push_back(word);
-
-            i = j + 1 + len;
+            i += len;
         }
-
-        return res;
+        return ans;
     }
 };
