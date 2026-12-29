@@ -1,26 +1,27 @@
 class Solution {
-public:
+   public:
     bool isPalindrome(string s) {
-       string str;
+        int left = 0;
+        int right = s.size() - 1;
 
-        for (char c : s) {
-            if (isalnum(static_cast<unsigned char>(c))) {
-                str += tolower(c);
+        while (left < right) {
+            if (!isalnum(s[left])) {
+                left++;
+                continue;
             }
-        }
 
-        int n = str.size();
+            if (!isalnum(s[right])) {
+                right--;
+                continue;
+            }
 
-        int l = 0;
-        int r = n-1;
-
-        while(l < r){
-            if(str[l] != str[r]){
+            if (tolower(s[left]) != tolower(s[right])) {
                 return false;
-            }
-            l++;
-            r--;
+            } 
+            left++;
+            right--;
         }
+
         return true;
     }
 };
